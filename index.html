@@ -3,54 +3,227 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Track</title>
+  <title>2027 • Sreya's Daily Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Daily Track</h1>
-      <p id="today-date"></p>
-    </header>
+  <!-- Mobile Top Bar -->
+  <div class="mobile-bar">
+    <button id="menu-toggle" class="icon-btn" aria-label="Open menu">☰</button>
+    <span class="mobile-title">✨ 2027</span>
+    <span style="width:36px"></span>
+  </div>
+  <div id="overlay" class="overlay"></div>
 
-    <main class="grid">
-      <!-- Focus Room / Timer -->
-      <section class="card focus-card">
-        <h2>Focus Room</h2>
-        <div id="timer-display">25:00</div>
-        <input id="session-topic" type="text" placeholder="What are you studying? (e.g. Java OOP)" />
-        <div class="btn-row">
-          <button id="start-btn">Start</button>
-          <button id="pause-btn">Pause</button>
-          <button id="reset-btn">Reset</button>
+  <div class="layout">
+    <!-- Vertical Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" data-view="home" style="cursor:pointer;">
+        <span class="sparkle">✨</span>
+        <h1>2027</h1>
+        <p class="subtitle">sreya's space</p>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="home" style="--hover-bg:#ffe4ec; --hover-text:#be185d;">
+          <span>🏡</span> Home
+        </button>
+
+        <div class="nav-group">
+          <p class="nav-label">Plan</p>
+          <button class="nav-item" data-view="today" style="--hover-bg:#ffe4ec; --hover-text:#c2416a;"><span>🌸</span> Today</button>
+          <button class="nav-item" data-view="calendar" style="--hover-bg:#e8e0ff; --hover-text:#6d4aff;"><span>📅</span> Calendar</button>
+          <button class="nav-item" data-view="projects" style="--hover-bg:#dff2ff; --hover-text:#2563eb;"><span>📁</span> Projects</button>
+          <button class="nav-item" data-view="notes" style="--hover-bg:#fff3d6; --hover-text:#b7791f;"><span>📝</span> Notes</button>
         </div>
-        <ul id="session-list"></ul>
-      </section>
 
-      <!-- Water Intake -->
-      <section class="card">
-        <h2>Water Intake</h2>
-        <p class="big-stat"><span id="water-count">0</span> / 8 glasses</p>
-        <div class="btn-row">
-          <button id="water-minus">-1</button>
-          <button id="water-plus">+1</button>
+        <div class="nav-group">
+          <p class="nav-label">Food</p>
+          <button class="nav-item" data-view="supplements" style="--hover-bg:#e2f6ea; --hover-text:#15803d;"><span>💊</span> Supplements</button>
+          <button class="nav-item" data-view="fruits" style="--hover-bg:#ffe9de; --hover-text:#c2410c;"><span>🍓</span> Fruits</button>
+          <button class="nav-item" data-view="water" style="--hover-bg:#dff7ff; --hover-text:#0369a1;"><span>💧</span> Water</button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">Fitness</p>
+          <button class="nav-item" data-view="gym" style="--hover-bg:#f3e8ff; --hover-text:#7e22ce;"><span>💪</span> Gym</button>
+          <button class="nav-item" data-view="walking" style="--hover-bg:#ecfccb; --hover-text:#4d7c0f;"><span>🚶‍♀️</span> Walking</button>
+          <button class="nav-item" data-view="yoga" style="--hover-bg:#fce7f3; --hover-text:#be185d;"><span>🧘‍♀️</span> Yoga</button>
+          <button class="nav-item" data-view="sleep" style="--hover-bg:#e0e7ff; --hover-text:#3730a3;"><span>🌙</span> Sleep</button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">Care</p>
+          <button class="nav-item" data-view="skincare" style="--hover-bg:#ffe4e6; --hover-text:#be123c;"><span>🧴</span> Skincare</button>
+          <button class="nav-item" data-view="bodycare" style="--hover-bg:#ffedd5; --hover-text:#c2410c;"><span>🫧</span> Bodycare</button>
+          <button class="nav-item" data-view="footcare" style="--hover-bg:#f0fdfa; --hover-text:#0f766e;"><span>🦶</span> Footcare</button>
+          <button class="nav-item" data-view="haircare" style="--hover-bg:#fae8ff; --hover-text:#a21caf;"><span>🪮</span> Haircare</button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">Study</p>
+          <button class="nav-item" data-view="revision" style="--hover-bg:#dbeafe; --hover-text:#1d4ed8;"><span>🔁</span> Revision</button>
+          <button class="nav-item" data-view="course" style="--hover-bg:#e0e7ff; --hover-text:#4338ca;"><span>💻</span> Course</button>
+          <button class="nav-item" data-view="readbook" style="--hover-bg:#fef3c7; --hover-text:#92400e;"><span>📚</span> Read a Book</button>
+        </div>
+
+        <div class="nav-group">
+          <p class="nav-label">Fun</p>
+          <button class="nav-item" data-view="skills" style="--hover-bg:#dcfce7; --hover-text:#166534;"><span>🎨</span> Skills</button>
+          <button class="nav-item" data-view="saving" style="--hover-bg:#d1fae5; --hover-text:#065f46;"><span>🐷</span> Saving</button>
+          <button class="nav-item" data-view="shopping" style="--hover-bg:#ffe4f1; --hover-text:#be185d;"><span>🛍️</span> Shopping</button>
+          <button class="nav-item" data-view="quotes" style="--hover-bg:#f3e8ff; --hover-text:#6b21a8;"><span>💌</span> Quotes</button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="main">
+      <!-- HOME DASHBOARD -->
+      <section class="view active" id="view-home">
+        <header class="hero">
+          <h2 id="greeting-text">Good morning, Sreya! ☀️</h2>
+          <p id="live-datetime" class="datetime"></p>
+        </header>
+
+        <!-- 7-Day Week Strip -->
+        <div class="card">
+          <div class="card-head">
+            <h3>This Week</h3>
+            <div class="legend">
+              <span><i class="dot done"></i> Done</span>
+              <span><i class="dot today"></i> Today</span>
+              <span><i class="dot pending"></i> Not done</span>
+            </div>
+          </div>
+          <div id="week-strip" class="week-strip"></div>
+        </div>
+
+        <!-- My Progress -->
+        <h3 class="section-title">My Progress ✨</h3>
+        <div class="progress-grid">
+          <div class="stat-card card-lavender">
+            <span class="stat-icon">💪</span>
+            <div>
+              <p class="stat-value">3 / 5 days</p>
+              <p class="stat-label">Gym this week</p>
+            </div>
+          </div>
+          <div class="stat-card card-blue">
+            <span class="stat-icon">💧</span>
+            <div>
+              <p class="stat-value">6 / 7 days</p>
+              <p class="stat-label">3L water intake</p>
+            </div>
+          </div>
+          <div class="stat-card card-mint">
+            <span class="stat-icon">📚</span>
+            <div>
+              <p class="stat-value">5 day streak</p>
+              <p class="stat-label">Study & revision</p>
+            </div>
+          </div>
+          <div class="stat-card card-pink">
+            <span class="stat-icon">🌸</span>
+            <div>
+              <p class="stat-value">You're glowing!</p>
+              <p class="stat-label">Keep showing up for you</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Day To-Do -->
+        <div class="card card-soft" style="margin-top: 20px;">
+          <h3>My Day</h3>
+          <div id="myday-list" class="round-list"></div>
+          <div class="inline-form" style="margin-top:12px;">
+            <input id="myday-input" type="text" placeholder="Add a goal for today..." />
+            <button id="myday-add" class="btn-primary">Add</button>
+          </div>
         </div>
       </section>
 
-      <!-- Daily Checklist -->
-      <section class="card">
-        <h2>Daily Check-in</h2>
-        <label class="check-item"><input type="checkbox" id="chk-supplements" /> Supplements taken</label>
-        <label class="check-item"><input type="checkbox" id="chk-fruit" /> Fruit intake</label>
-        <label class="check-item"><input type="checkbox" id="chk-gym" /> Gym</label>
-        <label class="check-item"><input type="checkbox" id="chk-yoga" /> Yoga</label>
+      <!-- TODAY (Everyday Master Checklist) -->
+      <section class="view" id="view-today">
+        <header class="page-header">
+          <h2>Today's Everyday List 🌸</h2>
+          <p>All the little daily habits that build your dream 2027.</p>
+        </header>
+        <div class="card card-pink">
+          <div id="everyday-list" class="round-list"></div>
+          <div class="inline-form" style="margin-top:14px;">
+            <input id="everyday-input" type="text" placeholder="Add a new daily habit..." />
+            <button id="everyday-add" class="btn-primary">Add</button>
+          </div>
+        </div>
       </section>
 
-      <!-- Walking Tracker -->
-      <section class="card">
-        <h2>Walking Tracker</h2>
-        <label for="walk-mins">Minutes walked today:</label>
-        <input id="walk-mins" type="number" min="0" value="0" />
+      <!-- CALENDAR (Week & Month Planner) -->
+      <section class="view" id="view-calendar">
+        <header class="page-header">
+          <h2>Calendar 📅</h2>
+          <p>Plan your entire week and month ahead.</p>
+        </header>
+        <div class="card">
+          <div class="btn-row" style="margin-bottom:14px;">
+            <button id="cal-month-btn" class="btn-primary">Month View</button>
+            <button id="cal-week-btn" class="btn-soft">Week View</button>
+          </div>
+          <h3 id="cal-title" style="margin-bottom:12px;"></h3>
+          <div id="cal-grid" class="cal-grid"></div>
+        </div>
+      </section>
+
+      <!-- PROJECTS & DEADLINES -->
+      <section class="view" id="view-projects">
+        <header class="page-header">
+          <h2>Projects & Deadlines 📁</h2>
+          <p>Track submissions, exams, and coding builds.</p>
+        </header>
+        <div class="card card-blue">
+          <div class="inline-form">
+            <input id="proj-input" type="text" placeholder="Project or submission name..." />
+            <input id="proj-date" type="date" />
+            <button id="proj-add" class="btn-primary">Add</button>
+          </div>
+          <ul id="proj-list" class="clean-list"></ul>
+        </div>
+      </section>
+
+      <!-- NOTES (Journal & Gratitude) -->
+      <section class="view" id="view-notes">
+        <header class="page-header">
+          <h2>Notes & Journal 📝</h2>
+          <p>A cozy corner for your thoughts and gratitude.</p>
+        </header>
+        <div class="grid">
+          <div class="card card-peach">
+            <h3>📖 Daily Journal</h3>
+            <textarea id="journal-area" rows="8" placeholder="How are you feeling today? Write anything here..."></textarea>
+          </div>
+          <div class="card card-pink">
+            <h3>🌷 Things I'm Grateful For</h3>
+            <textarea id="gratitude-area" rows="8" placeholder="1. ✨ ...\n2. 🌸 ...\n3. ☕ ..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dynamic container for all other sidebar tabs -->
+      <section class="view" id="view-tracker">
+        <header class="page-header">
+          <h2 id="tracker-title"></h2>
+          <p id="tracker-sub"></p>
+        </header>
+        <div class="card" id="tracker-card">
+          <div class="inline-form">
+            <input id="tracker-input" type="text" placeholder="Add an entry or checklist item..." />
+            <button id="tracker-add" class="btn-primary">Add</button>
+          </div>
+          <div id="tracker-list" class="round-list" style="margin-top:12px;"></div>
+        </div>
       </section>
     </main>
   </div>
