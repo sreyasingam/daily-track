@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Track</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Daily Track</h1>
+      <p id="today-date"></p>
+    </header>
+
+    <main class="grid">
+      <!-- Focus Room / Timer -->
+      <section class="card focus-card">
+        <h2>Focus Room</h2>
+        <div id="timer-display">25:00</div>
+        <input id="session-topic" type="text" placeholder="What are you studying? (e.g. Java OOP)" />
+        <div class="btn-row">
+          <button id="start-btn">Start</button>
+          <button id="pause-btn">Pause</button>
+          <button id="reset-btn">Reset</button>
+        </div>
+        <ul id="session-list"></ul>
+      </section>
+
+      <!-- Water Intake -->
+      <section class="card">
+        <h2>Water Intake</h2>
+        <p class="big-stat"><span id="water-count">0</span> / 8 glasses</p>
+        <div class="btn-row">
+          <button id="water-minus">-1</button>
+          <button id="water-plus">+1</button>
+        </div>
+      </section>
+
+      <!-- Daily Checklist -->
+      <section class="card">
+        <h2>Daily Check-in</h2>
+        <label class="check-item"><input type="checkbox" id="chk-supplements" /> Supplements taken</label>
+        <label class="check-item"><input type="checkbox" id="chk-fruit" /> Fruit intake</label>
+        <label class="check-item"><input type="checkbox" id="chk-gym" /> Gym</label>
+        <label class="check-item"><input type="checkbox" id="chk-yoga" /> Yoga</label>
+      </section>
+
+      <!-- Walking Tracker -->
+      <section class="card">
+        <h2>Walking Tracker</h2>
+        <label for="walk-mins">Minutes walked today:</label>
+        <input id="walk-mins" type="number" min="0" value="0" />
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
