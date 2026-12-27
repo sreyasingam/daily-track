@@ -1,4 +1,4 @@
-const today = new Date().toISOString().split("T")[0];
+onst today = new Date().toISOString().split("T")[0];
 document.getElementById("today-date").textContent = today;
 
 const STORAGE_KEY = "dailyTrackData";
@@ -105,3 +105,5 @@ document.getElementById("reset-btn").onclick = () => {
 
 renderTimer();
 renderSessions();
+
+     
